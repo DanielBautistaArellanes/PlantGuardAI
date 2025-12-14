@@ -1,0 +1,126 @@
+{% extends "reportes/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="rounded-top px-3 py-2 d-flex align-items-center justify-content-between"
+     style="background-color:#63E6BE;">
+<a class="btn btn-outline-light btn-sm fw-semibold d-flex align-items-center gap-2 mb-2"
+   href="javascript:history.back()">
+    <i class="fa-solid fa-arrow-left"></i> Regresar
+</a>
+
+    <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-file-pdf fa-lg text-dark"></i>
+        <h4 class="mb-0 text-dark">Generación de reportes</h4>
+    </div>
+</div>
+
+<div class="border border-top-0 rounded-bottom p-4">
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    {% if messages %}
+        {% with messages|first as msg %}
+            <div class="alert alert-danger">{{ msg }}</div>
+        {% endwith %}
+    {% endif %}
+
+    <h5 class="fw-bold text-secondary mb-3">Filtros para generar reporte</h5>
+
+    <form method="get" action="{% url 'reportes:resultados_reportes' %}"
+          novalidate class="card card-body shadow-sm">
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Arquitectura</label>
+            <select name="{{ form.arquitectura.name }}" class="form-select">
+                {% for value, label in form.arquitectura.field.choices %}
+                    <option value="{{ value }}" {% if form.arquitectura.value == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+            {% for e in form.arquitectura.errors %}
+                <div class="text-danger small">{{ e }}</div>
+            {% endfor %}
+        </div>
+
+        
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Dataset</label>
+            <select name="{{ form.dataset.name }}" class="form-select">
+                {% for d in form.dataset.field.queryset %}
+                    <option value="{{ d.pk }}" {% if d.pk|stringformat:"s" == form.dataset.value|stringformat:"s" %}selected{% endif %}>
+                        {{ d.dataset }}
+                    </option>
+                {% endfor %}
+            </select>
+            {% for e in form.dataset.errors %}
+                <div class="text-danger small">{{ e }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Accuracy mínimo</label>
+            <input type="number" step="0.0001" class="form-control" name="{{ form.accuracy_min.name }}"
+                   value="{{ form.accuracy_min.value|default:'' }}" placeholder="Ej. 0.70">
+            {% for e in form.accuracy_min.errors %}
+                <div class="text-danger small">{{ e }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Accuracy máximo</label>
+            <input type="number" step="0.0001" class="form-control" name="{{ form.accuracy_max.name }}"
+                   value="{{ form.accuracy_max.value|default:'' }}" placeholder="Ej. 0.99">
+            {% for e in form.accuracy_max.errors %}
+                <div class="text-danger small">{{ e }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Fecha desde</label>
+            <input type="date" class="form-control" name="{{ form.fecha_desde.name }}"
+                   value="{{ form.fecha_desde.value|default:'' }}">
+            {% for e in form.fecha_desde.errors %}
+                <div class="text-danger small">{{ e }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Fecha hasta</label>
+            <input type="date" class="form-control" name="{{ form.fecha_hasta.name }}"
+                   value="{{ form.fecha_hasta.value|default:'' }}">
+            {% for e in form.fecha_hasta.errors %}
+                <div class="text-danger small">{{ e }}</div>
+            {% endfor %}
+        </div>
+
+      <div class="mb-3" style="display:none;">
+    <label class="form-label fw-semibold">Métrica para gráfica</label>
+    <select name="{{ form.metrica.name }}" class="form-select">
+        {% for value, label in form.metrica.field.choices %}
+            <option value="{{ value }}" {% if form.metrica.value == value %}selected{% endif %}>
+                {{ label }}
+            </option>
+        {% endfor %}
+    </select>
+    {% for e in form.metrica.errors %}
+        <div class="text-danger small">{{ e }}</div>
+    {% endfor %}
+</div>
+
+
+        <div class="d-flex mt-3">
+            <button class="btn btn-success" type="submit">
+                <i class="fa-solid fa-filter"></i> Aplicar filtros
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+
+# Entorno virtual
+venv/
+
+# Django
+media/
+staticfiles/
+db.sqlite3
+
+# IDE
+.vscode/
+
+# Variables sensibles
+.env
+# Pesos de modelos
+*.pt

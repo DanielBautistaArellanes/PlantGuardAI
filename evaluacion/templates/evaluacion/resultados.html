@@ -1,0 +1,119 @@
+{% extends "deteccion/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- ENCABEZADO -->
+<div class="rounded-top px-3 py-2 d-flex align-items-center justify-content-between"
+     style="background-color:#63E6BE;">
+
+    <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-microscope fa-lg text-dark"></i>
+        <h4 class="mb-0 text-dark">Resultados de evaluación</h4>
+    </div>
+
+    <!-- BOTÓN VER MÉTRICAS -->
+    <a href="{% url 'evaluacion:metricas' %}"
+       class="btn btn-outline-dark btn-sm fw-semibold d-flex align-items-center gap-2">
+        <i class="fa-solid fa-chart-column"></i>
+        Ver métricas
+    </a>
+
+</div>
+
+<div class="border border-top-0 p-4 rounded-bottom">
+
+{% if resultados %}
+
+<form method="POST">
+{% csrf_token %}
+
+{% for r in resultados %}
+<div class="card mb-4 shadow-sm">
+
+    <div class="card-header bg-dark text-white fw-semibold">
+        Imagen {{ forloop.counter }}
+    </div>
+
+    <div class="card-body row g-4 align-items-center">
+
+        <!-- IMAGEN -->
+        <div class="col-md-3 text-center">
+            <img src="/media/{{ r.imagen }}"
+                 class="img-thumbnail img-fluid"
+                 style="max-width:180px; max-height:180px;"
+                 alt="Imagen evaluada">
+        </div>
+
+        <!-- PREDICCIÓN YOLO -->
+        <div class="col-md-4">
+            <h6 class="fw-bold text-success">
+                <i class="fa-solid fa-robot"></i> Predicción YOLO
+            </h6>
+
+            <p class="mb-1">
+                <strong>YOLOv8:</strong>
+                {{ r.yolo8_enfermedad|default:"—" }}
+                {% if r.yolo8_conf %}
+                    ({{ r.yolo8_conf|floatformat:4 }})
+                {% endif %}
+            </p>
+
+            <p class="mb-0">
+                <strong>YOLOv11:</strong>
+                {{ r.yolo11_enfermedad|default:"—" }}
+                {% if r.yolo11_conf %}
+                    ({{ r.yolo11_conf|floatformat:4 }})
+                {% endif %}
+            </p>
+        </div>
+
+        <!-- OPINIÓN DEL EXPERTO -->
+        <div class="col-md-5">
+            <h6 class="fw-bold text-primary">
+                <i class="fa-solid fa-user-doctor"></i> Opinión del experto
+            </h6>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Enfermedad</label>
+                <select name="enfermedad_{{ r.det_id }}" class="form-select">
+                    <option value="">Sano</option>
+                    {% for e in enfermedades %}
+                        <option value="{{ e.id_Enfermedad }}">
+                            {{ e.enfermedad }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label class="form-label fw-semibold">Severidad</label>
+                <select name="severidad_{{ r.det_id }}" class="form-select">
+                    <option value="">—</option>
+                    <option value="inicial">Inicial</option>
+                    <option value="intermedio">Intermedio</option>
+                    <option value="avanzado">Avanzado</option>
+                </select>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endfor %}
+
+<!-- BOTÓN GUARDAR -->
+<button type="submit" class="btn btn-success w-100 fw-bold py-2 mt-3">
+    <i class="fa-solid fa-floppy-disk"></i>
+    Guardar evaluación y calcular métricas
+</button>
+
+</form>
+
+{% else %}
+<div class="alert alert-warning text-center fw-semibold">
+    No se encontraron resultados de detección.
+</div>
+{% endif %}
+
+</div>
+{% endblock %}

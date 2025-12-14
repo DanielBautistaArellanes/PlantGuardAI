@@ -1,0 +1,65 @@
+{% extends "conjunto_datos/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="rounded-top px-3 py-2 d-flex align-items-center justify-content-between" style="background-color:#63E6BE;">
+  <div class="d-flex align-items-center gap-2">
+    <i class="fa-regular fa-images fa-lg text-dark"></i>
+    <h4 class="mb-0 text-dark">
+      Galería de imágenes · {{ ds.dataset }}
+      {% if carpeta %}
+        — <span class="fw-semibold">{{ carpeta }}</span> ({{ total }} imágenes)
+      {% endif %}
+    </h4>
+  </div>
+
+
+ 
+  <a class="btn btn-light btn-sm fw-semibold d-flex align-items-center gap-2"
+     href="
+        {% if carpeta %}
+            {% url 'conjunto_datos:dataset_images' ds.pk %}
+        {% elif carpetas %}
+            {% url 'conjunto_datos:dataset_list' %}
+        {% else %}
+            {% url 'conjunto_datos:dataset_list' %}
+        {% endif %}
+     ">
+    <i class="fa-solid fa-arrow-left"></i> Volver
+  </a>
+</div>
+
+<div class="border border-top-0 rounded-bottom p-3">
+
+  {# === MOSTRAR CARPETAS CUANDO NO SE HA ELEGIDO UNA === #}
+  {% if carpetas %}
+    <h6 class="text-muted mb-2">Carpetas del dataset:</h6>
+
+    <div class="list-group">
+      {% for c in carpetas %}
+        <a href="{% url 'conjunto_datos:dataset_images' ds.pk %}?carpeta={{ c }}"
+           class="list-group-item list-group-item-action">
+          <i class="fa-solid fa-folder"></i> {{ c }}
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {# === MOSTRAR IMÁGENES CUANDO YA SELECCIONASTE UNA CARPETA === #}
+  {% if imagenes %}
+    <div class="row g-2 mt-2">
+      {% for img in imagenes %}
+        <div class="col-6 col-md-3 col-lg-2">
+          <img src="{{ img }}" class="img-fluid rounded border" alt="img">
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {# === MENSAJE SI NO HAY NADA === #}
+  {% if not carpetas and not imagenes %}
+    <div class="alert alert-info">No se encontraron elementos en esta carpeta.</div>
+  {% endif %}
+
+</div>
+{% endblock %}

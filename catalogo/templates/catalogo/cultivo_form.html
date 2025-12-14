@@ -1,0 +1,31 @@
+{% extends "catalogo/base.html" %}
+{% load static %}
+
+{% block content %}
+<h3 class="mb-3">{{ modo|default:"crear"|title }} cultivo</h3>
+
+<form method="post" novalidate class="card card-body shadow-sm">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Nombre del cultivo</label>
+    {{ form.cultivo }}
+    {% for e in form.cultivo.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Descripción</label>
+    {{ form.descripcion }}
+    {% for e in form.descripcion.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Cuidados</label>
+{{ form.cuidados }}
+{% for e in form.cuidados.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+
+  </div>
+
+  <div class="d-flex gap-2">
+    <button class="btn btn-success" type="submit">Guardar</button>
+    <a class="btn btn-secondary" href="{% url 'catalogo:cultivo_list' %}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

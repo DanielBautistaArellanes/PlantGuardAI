@@ -1,0 +1,71 @@
+{% extends "cuentas/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="rounded-top px-3 py-2 d-flex align-items-center justify-content-between"
+     style="background-color:#63E6BE;">
+<a class="btn btn-outline-light btn-sm fw-semibold d-flex align-items-center gap-2 mb-2"
+   href="javascript:history.back()">
+    <i class="fa-solid fa-arrow-left"></i> Regresar
+</a>
+
+  <div class="d-flex align-items-center gap-2">
+    <i class="fa-solid fa-user-pen fa-lg text-dark"></i>
+    <h4 class="mb-0 text-dark">Editar perfil</h4>
+  </div>
+
+  {# 🔹 Botón "Volver" dinámico según tipo de usuario #}
+  {% if request.session.tipo == 'administrador' %}
+    <a class="btn btn-light btn-sm fw-semibold d-flex align-items-center gap-2"
+       href="{% url 'cuentas:dashboard_admin' %}">
+      <i class="fa-solid fa-arrow-left"></i> Volver
+    </a>
+  {% elif request.session.tipo == 'experto' %}
+    <a class="btn btn-light btn-sm fw-semibold d-flex align-items-center gap-2"
+       href="{% url 'cuentas:dashboard_experto' %}">
+      <i class="fa-solid fa-arrow-left"></i> Volver
+    </a>
+  {% elif request.session.tipo == 'tester' %}
+    <a class="btn btn-light btn-sm fw-semibold d-flex align-items-center gap-2"
+       href="{% url 'cuentas:dashboard_tester' %}">
+      <i class="fa-solid fa-arrow-left"></i> Volver
+    </a>
+  {% else %}
+    <a class="btn btn-light btn-sm fw-semibold d-flex align-items-center gap-2" href="/">
+      <i class="fa-solid fa-arrow-left"></i> Volver
+    </a>
+  {% endif %}
+</div>
+
+<div class="border border-top-0 rounded-bottom p-3">
+  <form method="post" novalidate class="card card-body shadow-sm">
+    {% csrf_token %}
+    <div class="row g-3">
+      <div class="col-md-6">{{ form.nombre.label_tag }} {{ form.nombre }}</div>
+      <div class="col-md-6">{{ form.apellidoP.label_tag }} {{ form.apellidoP }}</div>
+      <div class="col-md-6">{{ form.apellidoM.label_tag }} {{ form.apellidoM }}</div>
+      <div class="col-md-6">{{ form.correo.label_tag }} {{ form.correo }}</div>
+      <div class="col-md-6">{{ form.numero.label_tag }} {{ form.numero }}</div>
+      <div class="col-md-6">
+        {{ form.password1.label_tag }} {{ form.password1 }}
+        {{ form.password2.label_tag }} {{ form.password2 }}
+      </div>
+    </div>
+
+    <div class="d-flex gap-2 mt-3">
+      <button class="btn btn-success" type="submit">Guardar cambios</button>
+
+      {# 🔹 Botón "Cancelar" también dinámico #}
+      {% if request.session.tipo == 'administrador' %}
+        <a class="btn btn-secondary" href="{% url 'cuentas:dashboard_admin' %}">Cancelar</a>
+      {% elif request.session.tipo == 'experto' %}
+        <a class="btn btn-secondary" href="{% url 'cuentas:dashboard_experto' %}">Cancelar</a>
+      {% elif request.session.tipo == 'tester' %}
+        <a class="btn btn-secondary" href="{% url 'cuentas:dashboard_tester' %}">Cancelar</a>
+      {% else %}
+        <a class="btn btn-secondary" href="/">Cancelar</a>
+      {% endif %}
+    </div>
+  </form>
+</div>
+{% endblock %}

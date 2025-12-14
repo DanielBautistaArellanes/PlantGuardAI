@@ -1,0 +1,113 @@
+{% extends "cuentas/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-4">Panel de administración</h2>
+
+
+
+  {% if request.session.tipo == 'administrador' %}
+  <div class="row g-4">
+
+
+    <!-- Perfil del usuario logeado -->
+<div class="col-12 col-md-4 d-flex">
+  <a class="btn btn-outline-dark w-100 p-4 text-center rounded-4 h-100" href="{% url 'cuentas:editar_perfil' %}">
+    <i class="fa-solid fa-user fa-2xl mb-2" style="color: #63E6BE;"></i>
+    <div class="fw-bold fs-5 mb-1">Perfil</div>
+    <small class="text-muted">Editar información personal.</small>
+  </a>
+</div>
+
+    <!-- Usuarios -->
+    <div class="col-12 col-md-4 d-flex">
+      <a class="btn btn-outline-dark w-100 p-4 text-center rounded-4 h-100" href="{% url 'usuarios:list' %}">
+        <i class="fa-solid fa-users fa-2xl mb-2" style="color: #63E6BE;"></i>
+        <div class="fw-bold fs-5 mb-1">Usuarios</div>
+        <small class="text-muted"></small>Gestión CRUD de usuarios.</small>
+      </a>
+    </div>
+
+  <!-- Cultivos -->
+<div class="col-12 col-md-4 d-flex">
+  <a class="btn btn-outline-dark w-100 p-4 text-center rounded-4 h-100" href="{% url 'catalogo:cultivo_list' %}">
+    <i class="fa-solid fa-sun-plant-wilt fa-2xl mb-2" style="color: #63E6BE;"></i>
+    <div class="fw-bold fs-5 mb-1">Cultivos</div>
+    <small class="text-muted">Catálogo de cultivos.</small>
+  </a>
+</div>
+
+<!-- Enfermedades -->
+<div class="col-12 col-md-4 d-flex">
+  <a class="btn btn-outline-dark w-100 p-4 text-center rounded-4 h-100" href="{% url 'catalogo:enfermedad_list' %}">
+    <i class="fa-solid fa-virus-covid fa-2xl mb-2" style="color: #63E6BE;"></i>
+    <div class="fw-bold fs-5 mb-1">Enfermedades</div>
+    <small class="text-muted">Catálogo de enfermedades.</small>
+  </a>
+</div>
+
+    <!-- Datasets -->
+    <div class="col-12 col-md-4 d-flex">
+      <a class="btn btn-outline-dark w-100 p-4 text-center rounded-4 h-100" href="{% url 'conjunto_datos:dataset_list' %}">
+        <i class="fa-solid fa-images fa-2xl mb-2" style="color: #63E6BE;"></i>
+        <div class="fw-bold fs-5 mb-1">Datasets</div>
+        <small class="text-muted"></small>Gestión de datasets.</small>
+      </a>
+    </div>
+
+<!-- Modelos -->
+<div class="col-12 col-md-4 d-flex">
+  <a class="btn btn-outline-dark w-100 p-4 text-center rounded-4 h-100"
+     href="{% url 'entrenamiento:training_list' %}">
+     
+    <i class="fa-solid fa-robot fa-2xl mb-2" style="color: #63E6BE;"></i>
+
+    <div class="fw-bold fs-5 mb-1">Modelos</div>
+
+    <small class="text-muted">Entrenamientos.</small>
+
+  </a>
+</div>
+
+<!-- Evaluación -->
+<div class="col-12 col-md-4 d-flex">
+  <a class="btn btn-outline-dark w-100 p-4 text-center rounded-4 h-100"
+     href="{% url 'evaluacion:list' %}">
+    <i class="fa-solid fa-microscope fa-2xl mb-2" style="color: #63E6BE;"></i>
+    <div class="fw-bold fs-5 mb-1">Evaluación</div>
+    <small class="text-muted">Ver y crear evaluaciones de modelos.</small>
+  </a>
+</div>
+
+
+<!-- Detección Automática -->
+<div class="col-12 col-md-4 d-flex">
+  <a class="btn btn-outline-dark w-100 p-4 text-center rounded-4 h-100"
+       href="{% url 'deteccion:subir' %}">
+    <i class="fa-solid fa-magnifying-glass fa-2xl mb-2" style="color: #63E6BE;"></i>
+    <div class="fw-bold fs-5 mb-1">Detección</div>
+    <small class="text-muted">Sube una imagen o ZIP para analizar.</small>
+  </a>
+</div>
+
+
+<!-- Reportes -->
+<div class="col-12 col-md-4 d-flex">
+  <a class="btn btn-outline-dark w-100 p-4 text-center rounded-4 h-100"
+       href="{% url 'reportes:filtros_reportes' %}">
+    <i class="fa-solid fa-file-pdf fa-2xl mb-2" style="color: #63E6BE;"></i>
+    <div class="fw-bold fs-5 mb-1">Reportes</div>
+    <small class="text-muted">Generación de PDF.</small>
+  </a>
+</div>
+
+   
+
+
+  </div>
+  {% else %}
+    <div class="alert alert-warning">No tienes permisos para ver este panel.</div>
+  {% endif %}
+</div>
+{% endblock %}

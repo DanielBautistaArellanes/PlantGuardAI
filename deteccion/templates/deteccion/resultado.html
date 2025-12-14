@@ -1,0 +1,83 @@
+{% extends "deteccion/base.html" %}
+{% load static %}
+
+{% block content %}
+
+
+<div class="modal fade" id="modalProcesando" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center py-4">
+      <div class="modal-body">
+        <i class="fa-solid fa-clock fa-2xl mb-3" style="color:#63E6BE;"></i>
+        <h5 class="fw-bold">Procesando detecciones…</h5>
+        <p class="text-muted">Esto puede tardar unos segundos.</p>
+
+        <div class="spinner-border text-success mt-2" role="status" style="width:2.5rem; height:2.5rem;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+    const modal = new bootstrap.Modal(document.getElementById("modalProcesando"));
+    modal.hide();
+});
+</script>
+
+
+<div class="rounded-top px-3 py-2" style="background-color:#63E6BE;">
+    <h4 class="mb-0 text-dark">Resultados de detección</h4>
+</div>
+
+<div class="border border-top-0 p-4 rounded-bottom">
+
+    <h5 class="fw-bold mb-3">Cultivo: {{ cultivo }}</h5>
+
+    {% for m in resultados %}
+        <div class="card mb-4 shadow-sm">
+
+         
+            <div class="card-header bg-dark text-white fw-semibold">
+                {{ m.arquitectura }}
+            </div>
+
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Imagen</th>
+                        <th>Clasificación</th>
+                        <th>Confianza</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for r in m.resultados %}
+                    <tr>
+
+                        <!-- IMAGEN MOSTRADA CORRECTAMENTE -->
+                        <td>
+                            <img src="/media/{{ r.imagen }}"
+                                 class="img-thumbnail"
+                                 style="max-width:150px; max-height:150px;"
+                                 alt="Imagen analizada">
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">{{ r.clase }}</span>
+                        </td>
+
+                        <td>{{ r.confianza|floatformat:4 }}</td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

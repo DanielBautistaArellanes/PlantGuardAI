@@ -1,0 +1,266 @@
+/* ==========================================================================
+   Estadia · Global Styles (Bootstrap-friendly)
+   ========================================================================== */
+
+/* -------- Design Tokens -------- */
+:root{
+  /* Brand */
+  --brand:        #0a7a38;  /* verde principal */
+  --brand-600:    #0b8b3f;
+  --brand-700:    #0c6a32;
+  --accent:       #f5a000;  /* naranja */
+
+  /* Neutrals */
+  --bg:           #f7f8fa;
+  --surface:      #ffffff;
+  --text:         #222833;
+  --muted:        #6b7280;
+  --border:       #e6e8ec;
+
+  /* States */
+  --success:      #16a34a;
+  --warning:      #f59e0b;
+  --danger:       #dc2626;
+  --info:         #0ea5e9;
+
+  /* Effects */
+  --radius-sm:    10px;
+  --radius-md:    14px;
+  --shadow-sm:    0 3px 8px rgba(18, 24, 40, .06);
+  --shadow-md:    0 8px 24px rgba(18, 24, 40, .10);
+  --ring:         0 0 0 3px rgba(14, 165, 233, .35);
+
+  /* Typography */
+  --font-sans:    "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --h1: 2.0rem;
+  --h2: 1.6rem;
+  --h3: 1.25rem;
+  --body: 1rem;
+  --small: .875rem;
+}
+
+/* Dark mode auto (si el SO está en oscuro) */
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:      #0f172a;
+    --surface: #111827;
+    --text:    #e5e7eb;
+    --muted:   #9ca3af;
+    --border:  #1f2937;
+    --shadow-sm: 0 3px 8px rgba(0,0,0,.3);
+    --shadow-md: 0 10px 28px rgba(0,0,0,.45);
+  }
+}
+
+/* -------- Base -------- */
+html, body{
+  height: 100%;
+}
+body{
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Smooth edges */
+img, canvas, iframe{ border-radius: var(--radius-sm); }
+
+/* Links */
+a { color: var(--brand-600); text-decoration: none; }
+a:hover{ color: var(--brand); text-decoration: underline; }
+
+/* Headings */
+h1{ font-size: var(--h1); }
+h2{ font-size: var(--h2); }
+h3{ font-size: var(--h3); }
+small, .text-muted{ color: var(--muted) !important; }
+
+/* Containers */
+.container, .container-fluid{ padding-top: .75rem; padding-bottom: 1.25rem; }
+
+/* -------- Navbar -------- */
+.navbar{
+  background: linear-gradient(90deg, var(--accent), #ffd180);
+  box-shadow: var(--shadow-sm);
+}
+.navbar .navbar-brand{
+  font-weight: 800;
+  letter-spacing: .2px;
+  color: #1f2937 !important;
+}
+.navbar .nav-link{
+  color: #1f2937 !important;
+  font-weight: 600;
+  margin-left: 0.35rem;
+  border-radius: 8px;
+  padding: .4rem .7rem !important;
+}
+.navbar .nav-link:hover{
+  background: rgba(0,0,0,.06);
+  text-decoration: none;
+}
+
+/* -------- Cards / Panels -------- */
+.card{
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  background: var(--surface);
+}
+.card:hover{ box-shadow: var(--shadow-md); transition: box-shadow .2s ease; }
+.card-header{
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
+}
+
+/* -------- Forms -------- */
+.form-control, .form-select{
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: .65rem .9rem;
+}
+.form-control:focus, .form-select:focus{
+  border-color: var(--info);
+  box-shadow: var(--ring);
+  outline: none;
+}
+.form-label{ font-weight: 600; color: var(--muted); }
+input::placeholder{ color: #98a2b3; }
+
+/* Input groups */
+.input-group .form-control{
+  border-radius: 12px;
+}
+
+/* Auth box (login/registro) */
+.auth-box{
+  border: 2px solid #1aa34a1a;
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  background: var(--surface);
+  padding: 1.5rem;
+}
+.auth-title{
+  font-weight: 800;
+  color: var(--brand);
+  text-align: center;
+}
+
+/* -------- Buttons -------- */
+.btn{
+  border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+.btn-primary{
+  background: var(--brand);
+  border-color: var(--brand);
+}
+.btn-primary:hover{
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+}
+.btn-warning{
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1f2937;
+}
+.btn-outline-dark{
+  border-color: #111827;
+}
+
+/* Icon-only buttons */
+.btn-icon{
+  display: inline-flex; align-items:center; justify-content:center;
+  width: 38px; height: 38px; padding: 0;
+}
+
+/* -------- Tables -------- */
+.table{
+  background: var(--surface);
+  border-color: var(--border);
+}
+.table thead th{
+  font-size: .9rem;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border) !important;
+}
+.table tbody td{
+  vertical-align: middle;
+  border-top-color: var(--border);
+}
+.table-hover tbody tr:hover{
+  background: rgba(14,165,233,.06);
+}
+
+/* -------- Alerts / Badges -------- */
+.alert{
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.badge{
+  border-radius: 999px;
+  padding: .45rem .7rem;
+  font-weight: 700;
+}
+
+/* -------- Utilities -------- */
+.shadow-soft{ box-shadow: var(--shadow-sm) !important; }
+.shadow-lift{ box-shadow: var(--shadow-md) !important; }
+.rounded-2xl{ border-radius: 20px !important; }
+.text-muted-2{ color: var(--muted) !important; }
+.border-soft{ border: 1px solid var(--border) !important; }
+
+.section{
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+/* Grid helpers */
+.gap-12{ gap: 12px !important; }
+.gap-16{ gap: 16px !important; }
+.gap-20{ gap: 20px !important; }
+
+/* -------- Login page layout helpers -------- */
+.login-hero{
+  max-height: 360px;
+  object-fit: contain;
+}
+.login-wrapper{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 992px){
+  .login-wrapper{
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+  }
+}
+
+/* -------- Footer -------- */
+.site-footer{
+  background: #0b1220;
+  color: #cbd5e1;
+  font-size: .92rem;
+  padding: .9rem 0;
+}
+
+/* -------- Focus visibility for a11y -------- */
+:focus-visible{
+  outline: none;
+  box-shadow: var(--ring);
+  border-radius: 8px;
+  transition: box-shadow .08s ease;
+}
+
+/* -------- Transitions -------- */
+a, .btn, .card, .form-control{ transition: all .18s ease; }

@@ -1,0 +1,137 @@
+{% extends "usuarios/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- ENCABEZADO -->
+<div class="rounded-top px-3 py-2 d-flex align-items-center justify-content-between"
+     style="background-color:#63E6BE;">
+
+  <div class="d-flex align-items-center gap-2">
+    <i class="fa-solid fa-user-plus fa-lg text-dark"></i>
+    <h4 class="mb-0 text-dark">
+      {% if view.object %}Editar usuario{% else %}Registrar nuevo usuario{% endif %}
+    </h4>
+  </div>
+
+  <a class="btn btn-light btn-sm fw-semibold d-flex align-items-center gap-2"
+     href="{% url 'usuarios:list' %}">
+    <i class="fa-solid fa-arrow-left"></i> Volver
+  </a>
+</div>
+
+
+<!-- CUERPO -->
+<div class="border border-top-0 rounded-bottom p-4">
+
+  <form method="post" novalidate class="card card-body shadow-sm">
+    {% csrf_token %}
+
+    <div class="row g-3">
+
+      <!-- USERNAME -->
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Nombre de usuario</label>
+        <div class="form-control p-0 border-0">
+          {{ form.username }}
+        </div>
+        {% for e in form.username.errors %}
+          <div class="text-danger small">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Contraseña</label>
+        <div class="form-control p-0 border-0">
+          {{ form.password }}
+        </div>
+        {% for e in form.password.errors %}
+          <div class="text-danger small">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- NOMBRE -->
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Nombre</label>
+        <div class="form-control p-0 border-0">
+          {{ form.nombre }}
+        </div>
+        {% for e in form.nombre.errors %}
+          <div class="text-danger small">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- APELLIDO P -->
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Apellido paterno</label>
+        <div class="form-control p-0 border-0">
+          {{ form.apellidoP }}
+        </div>
+        {% for e in form.apellidoP.errors %}
+          <div class="text-danger small">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- APELLIDO M -->
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Apellido materno</label>
+        <div class="form-control p-0 border-0">
+          {{ form.apellidoM }}
+        </div>
+        {% for e in form.apellidoM.errors %}
+          <div class="text-danger small">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- CORREO -->
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Correo electrónico</label>
+        <div class="form-control p-0 border-0">
+          {{ form.correo }}
+        </div>
+        {% for e in form.correo.errors %}
+          <div class="text-danger small">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- TELEFONO -->
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Número telefónico</label>
+        <div class="form-control p-0 border-0">
+          {{ form.numero }}
+        </div>
+        {% for e in form.numero.errors %}
+          <div class="text-danger small">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- TIPO -->
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Tipo de usuario</label>
+        <div class="form-control p-0 border-0">
+          {{ form.tipo }}
+        </div>
+        {% for e in form.tipo.errors %}
+          <div class="text-danger small">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+    </div>
+
+    <!-- BOTONES -->
+    <div class="d-flex gap-2 mt-4">
+      <button class="btn btn-success" type="submit">
+        <i class="fa-solid fa-floppy-disk me-1"></i> Guardar
+      </button>
+
+      <a class="btn btn-secondary" href="{% url 'usuarios:list' %}">
+        <i class="fa-solid fa-xmark me-1"></i> Cancelar
+      </a>
+    </div>
+
+  </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "evaluacion/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="rounded-top px-3 py-2 d-flex align-items-center justify-content-between"
+     style="background-color:#63E6BE;">
+<a class="btn btn-outline-light btn-sm fw-semibold d-flex align-items-center gap-2 mb-2"
+   href="javascript:history.back()">
+    <i class="fa-solid fa-arrow-left"></i> Regresar
+</a>
+
+    <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-vial-circle-check fa-lg text-dark"></i>
+        <h4 class="mb-0 text-dark">Nueva Evaluación</h4>
+    </div>
+</div>
+
+<div class="border border-top-0 rounded-bottom p-4">
+
+    <form method="POST" enctype="multipart/form-data" class="card card-body shadow-sm">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Modelos YOLOv8</label>
+
+            <button class="btn btn-light border form-control text-start fw-semibold"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#yolo8_block">
+                Seleccionar modelo YOLOv8
+            </button>
+
+            <div id="yolo8_block" class="collapse mt-2">
+                <div class="card card-body">
+                    {{ form.modelos_yolo8 }}
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Modelos YOLOv11</label>
+
+            <button class="btn btn-light border form-control text-start fw-semibold"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#yolo11_block">
+                Seleccionar modelo YOLOv11
+            </button>
+
+            <div id="yolo11_block" class="collapse mt-2">
+                <div class="card card-body">
+                    {{ form.modelos_yolo11 }}
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Imagen o ZIP</label>
+            {{ form.archivo }}
+        </div>
+
+        <button class="btn btn-success fw-semibold w-100 mt-3" id="btnEvaluar">
+            <i class="fa-solid fa-circle-play"></i> Evaluar
+        </button>
+
+    </form>
+
+</div>
+
+
+<div class="modal fade" id="modalEvaluando" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center py-4">
+      <div class="modal-body">
+        <i class="fa-solid fa-clock fa-2xl mb-3" style="color:#63E6BE;"></i>
+        <h5 class="fw-bold">Evaluando modelo…</h5>
+        <p class="text-muted">Este proceso puede tardar unos minutos.</p>
+
+        <div class="spinner-border text-success mt-2" role="status" style="width:2.5rem; height:2.5rem;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector("form");
+    const modal = new bootstrap.Modal(document.getElementById("modalEvaluando"));
+
+    if (form) {
+        form.addEventListener("submit", function () {
+            modal.show();
+        });
+    }
+});
+</script>
+
+{% endblock %}

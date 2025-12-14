@@ -1,0 +1,115 @@
+{% extends "training/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<a class="btn btn-outline-light btn-sm fw-semibold d-flex align-items-center gap-2 mb-2"
+   href="javascript:history.back()">
+    <i class="fa-solid fa-arrow-left"></i> Regresar
+</a>
+
+<div class="rounded-top px-3 py-2 d-flex align-items-center justify-content-between"
+     style="background-color:#63E6BE;">
+    <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-robot fa-lg text-dark"></i>
+        <h4 class="mb-0 text-dark">Nuevo Entrenamiento</h4>
+    </div>
+</div>
+
+<div class="border border-top-0 rounded-bottom p-4">
+
+  {% if messages %}
+    {% with mostrado=False %}
+        {% for msg in messages %}
+            {% if not mostrado %}
+                <div class="alert alert-danger">{{ msg }}</div>
+                {% with mostrado=True %}
+                {% endwith %}
+            {% endif %}
+        {% endfor %}
+    {% endwith %}
+{% endif %}
+
+
+    <h5 class="fw-bold text-secondary mb-3">Parámetros del modelo</h5>
+
+    <form method="POST" novalidate class="card card-body shadow-sm">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Nombre del modelo</label>
+            <input type="text" name="nombre_modelo" class="form-control"
+                   placeholder="Ej: maiz_yolo_v1" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">{{ form.arquitectura.label }}</label>
+            <select name="{{ form.arquitectura.name }}" class="form-control">
+                {% for value, label in form.arquitectura.field.choices %}
+                    <option value="{{ value }}"
+                        {% if form.arquitectura.value == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">{{ form.dataset.label }}</label>
+            <select name="{{ form.dataset.name }}" class="form-control">
+                {% for d in form.dataset.field.queryset %}
+                    <option value="{{ d.pk }}"
+                        {% if d.pk|stringformat:'s' == form.dataset.value|stringformat:'s' %}selected{% endif %}>
+                        {{ d.dataset }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label fw-semibold">{{ form.epocas.label }}</label>
+                <input type="number" min="1" max="100"
+                       name="{{ form.epocas.name }}" value="{{ form.epocas.value }}"
+                       class="form-control">
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label fw-semibold">{{ form.batch_size.label }}</label>
+                <input type="number" min="1" max="32"
+                       name="{{ form.batch_size.name }}" value="{{ form.batch_size.value }}"
+                       class="form-control">
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label fw-semibold">{{ form.lr.label }}</label>
+                <input type="number" step="0.0001"
+                       name="{{ form.lr.name }}" value="{{ form.lr.value }}"
+                       class="form-control">
+            </div>
+
+        </div>
+
+     
+        <div class="mb-3">
+            <label class="form-label fw-semibold">{{ form.optimizador.label }}</label>
+            <select name="{{ form.optimizador.name }}" class="form-control">
+                {% for value, label in form.optimizador.field.choices %}
+                    <option value="{{ value }}"
+                        {% if form.optimizador.value == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button class="btn btn-success fw-semibold mt-3">
+            <i class="fa-solid fa-play"></i> Iniciar Entrenamiento
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

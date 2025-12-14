@@ -1,0 +1,72 @@
+{% extends "catalogo/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+  {# NOTIFICACIONES (MENSAJES DJANGO) #}
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <!-- ENCABEZADO CON ESTILO SIMILAR A NUEVO ENTRENAMIENTO -->
+  <h3 class="fw-bold mb-3 d-flex align-items-center gap-2">
+    <i class="fa-solid fa-virus"></i>
+    {{ modo|default:"crear"|title }} enfermedad
+  </h3>
+
+  <!-- FORMULARIO EN CARD -->
+  <form method="post" novalidate class="card card-body shadow-sm">
+    {% csrf_token %}
+
+    <div class="mb-3">
+      <label class="form-label">Nombre de la enfermedad</label>
+      {{ form.enfermedad }}
+      {% for e in form.enfermedad.errors %}
+        <div class="text-danger small">{{ e }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Descripción</label>
+      {{ form.descripcion }}
+      {% for e in form.descripcion.errors %}
+        <div class="text-danger small">{{ e }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Tratamiento</label>
+      {{ form.tratamiento }}
+      {% for e in form.tratamiento.errors %}
+        <div class="text-danger small">{{ e }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Cultivo asociado</label>
+      {{ form.cultivo }}
+      {% for e in form.cultivo.errors %}
+        <div class="text-danger small">{{ e }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-success" type="submit">
+        <i class="fa-solid fa-floppy-disk"></i> Guardar
+      </button>
+      <a class="btn btn-secondary" href="{% url 'catalogo:enfermedad_list' %}">
+        Cancelar
+      </a>
+    </div>
+  </form>
+
+</div>
+
+{% endblock %}

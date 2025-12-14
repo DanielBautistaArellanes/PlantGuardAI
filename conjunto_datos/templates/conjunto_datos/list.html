@@ -1,0 +1,181 @@
+{% extends "conjunto_datos/base.html" %}
+{% load static %}
+
+{% block content %}
+
+
+<div class="rounded-top px-3 py-2 d-flex align-items-center justify-content-between"
+     style="background-color:#63E6BE;">
+<a class="btn btn-outline-light btn-sm fw-semibold d-flex align-items-center gap-2 mb-2"
+   href="javascript:history.back()">
+    <i class="fa-solid fa-arrow-left"></i> Regresar
+</a>
+
+    <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-database fa-lg text-dark"></i>
+        <h4 class="mb-0 text-dark">Datasets</h4>
+    </div>
+
+    <a class="btn btn-light btn-sm fw-semibold d-flex align-items-center gap-2"
+       href="{% url 'conjunto_datos:dataset_create' %}">
+        <i class="fa-solid fa-plus"></i> Agregar
+    </a>
+</div>
+
+
+<div class="border border-top-0 rounded-bottom p-3">
+
+    <!-- Buscador -->
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-10">
+            <input type="text"
+                   name="q"
+                   value="{{ q }}"
+                   class="form-control"
+                   placeholder="Buscar por nombre de dataset, cultivo o ruta…">
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-outline-secondary w-100" type="submit">Buscar</button>
+        </div>
+    </form>
+
+    <!-- TABLA -->
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th style="width:80px;">ID</th>
+                    <th>Dataset</th>
+                    <th>Cultivo</th>
+                    <th>Imágenes</th>
+                    <th>Clases</th>
+                    <th class="text-center" style="width:90px;">Editar</th>
+                    <th class="text-center" style="width:140px;">Eliminar</th>
+                    <th class="text-center" style="width:120px;">Imágenes</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for d in datasets %}
+                <tr>
+
+                    <td>{{ d.id_Dataset }}</td>
+
+                    <td>
+                        <a class="text-decoration-none"
+                           href="{% url 'conjunto_datos:dataset_detail' d.pk %}">
+                           {{ d.dataset }}
+                        </a>
+                    </td>
+
+                    <td>{{ d.cultivo.cultivo }}</td>
+                    <td>{{ d.numImgTotal }}</td>
+                    <td>{{ d.numClases }}</td>
+
+                    <!-- EDITAR -->
+                    <td class="text-center">
+                        <a class="btn btn-sm btn-outline-dark"
+                           href="{% url 'conjunto_datos:dataset_edit' d.pk %}">
+                            <i class="fa-regular fa-pen-to-square"></i>
+                        </a>
+                    </td>
+
+                    <!-- ELIMINAR -->
+                    <td class="text-center">
+                        <button type="button"
+                                class="btn btn-sm btn-outline-danger"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalConfirmarEliminar"
+                                data-action="{% url 'conjunto_datos:dataset_delete' d.pk %}"
+                                data-label="el dataset «{{ d.dataset }}»">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </td>
+
+                    <!-- VER IMÁGENES -->
+                    <td class="text-center">
+                        <a class="btn btn-sm btn-outline-primary"
+                           href="{% url 'conjunto_datos:dataset_images' d.pk %}">
+                            <i class="fa-regular fa-images"></i>
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="text-center text-muted">No hay registros.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+<!-- MODAL-->
+<div class="modal fade" id="modalConfirmarEliminar" tabindex="-1"
+     aria-labelledby="modalEliminarLabel" aria-hidden="true">
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">
+                    <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                    Confirmar eliminación
+                </h5>
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <form method="post" id="formEliminar">
+                {% csrf_token %}
+
+                <div class="modal-body">
+                    <p class="mb-0">
+                        ¿Seguro que deseas eliminar
+                        <strong id="textoEliminar">este registro</strong>?
+                        <br>
+                        <small class="text-muted">Esta acción no se puede deshacer.</small>
+                    </p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">Cancelar</button>
+
+                    <button type="submit"
+                            class="btn btn-danger">Sí, eliminar</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Script de control del modal -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    var modal = document.getElementById('modalConfirmarEliminar');
+    var form  = document.getElementById('formEliminar');
+    var texto = document.getElementById('textoEliminar');
+
+    modal.addEventListener('show.bs.modal', function (event) {
+        var button = event.relatedTarget;
+        var action = button.getAttribute('data-action');
+        var label  = button.getAttribute('data-label');
+
+        form.setAttribute('action', action);
+        texto.textContent = label || 'este registro';
+    });
+
+});
+</script>
+
+{% endblock %}

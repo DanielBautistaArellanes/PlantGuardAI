@@ -1,0 +1,35 @@
+{% extends "conjunto_datos/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="rounded-top px-3 py-2 d-flex align-items-center justify-content-between" style="background-color:#63E6BE;">
+  <div class="d-flex align-items-center gap-2">
+    <i class="fa-solid fa-database fa-lg text-dark"></i>
+    <h4 class="mb-0 text-dark">Detalle de dataset</h4>
+  </div>
+
+  {# BOTÓN REGRESAR AL LISTADO #}
+  <a class="btn btn-light btn-sm fw-semibold d-flex align-items-center gap-2"
+     href="{% url 'conjunto_datos:dataset_list' %}">
+    <i class="fa-solid fa-arrow-left"></i> Regresar
+  </a>
+</div>
+
+<div class="border border-top-0 rounded-bottom p-3">
+  <div class="card shadow-sm mb-3">
+    <div class="card-body">
+      <dl class="row mb-0">
+        <dt class="col-sm-3">ID</dt><dd class="col-sm-9">{{ ds.id_Dataset }}</dd>
+        <dt class="col-sm-3">Nombre</dt><dd class="col-sm-9">{{ ds.dataset }}</dd>
+        <dt class="col-sm-3">Cultivo</dt><dd class="col-sm-9">{{ ds.cultivo.cultivo }}</dd>
+        <dt class="col-sm-3">ZIP</dt><dd class="col-sm-9">{{ ds.ruta.name }}</dd>
+        <dt class="col-sm-3">Total imágenes</dt><dd class="col-sm-9">{{ ds.numImgTotal }}</dd>
+        <dt class="col-sm-3">Entrenamiento</dt><dd class="col-sm-9">{{ ds.numImgEntrenamiento }}</dd>
+        <dt class="col-sm-3">Validación</dt><dd class="col-sm-9">{{ ds.numImgValidacion }}</dd>
+        <dt class="col-sm-3">Prueba</dt><dd class="col-sm-9">{{ ds.numImgPrueba }}</dd>
+        <dt class="col-sm-3">Clases</dt><dd class="col-sm-9">{{ ds.numClases }}</dd>
+      </dl>
+    </div>
+  </div>
+</div>
+{% endblock %}

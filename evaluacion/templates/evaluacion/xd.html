@@ -1,0 +1,9 @@
+{% extends 'evaluacion/base.html' %}
+{% block content %}
+<h3>Opinión experto sobre detección</h3>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-success">Guardar</button>
+</form>
+{% endblock %}

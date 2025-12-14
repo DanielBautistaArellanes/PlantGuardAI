@@ -1,0 +1,20 @@
+{% extends "evaluacion /base.html" %}
+{% load static %}
+
+{% block content %}
+
+
+<h3>Opinión del Experto</h3>
+
+<form method="POST" class="p-4 border rounded">
+    {% csrf_token %}
+
+    <label class="form-label fw-bold">Enfermedad:</label>
+    {{ form.enfermedad }}
+
+    <label class="form-label fw-bold mt-3">Severidad:</label>
+    {{ form.severidad }}
+
+    <button class="btn btn-primary w-100 mt-4">Guardar</button>
+</form>
+{% endblock %}

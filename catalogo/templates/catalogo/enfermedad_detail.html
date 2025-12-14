@@ -1,0 +1,41 @@
+{% extends "catalogo/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Detalle de enfermedad</h3>
+  <div class="d-flex gap-2">
+    <a class="btn btn-primary" href="{% url 'catalogo:enfermedad_edit' enfermedad.pk %}">Editar</a>
+    <a class="btn btn-outline-danger" href="{% url 'catalogo:enfermedad_delete' enfermedad.pk %}">Eliminar</a>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <dl class="row mb-0">
+      <dt class="col-sm-3">ID</dt>
+      <dd class="col-sm-9">{{ enfermedad.id_Enfermedad }}</dd>
+
+      <dt class="col-sm-3">Enfermedad</dt>
+      <dd class="col-sm-9">{{ enfermedad.enfermedad }}</dd>
+
+      <dt class="col-sm-3">Descripción</dt>
+      <dd class="col-sm-9">{{ enfermedad.descripcion }}</dd>
+
+      <dt class="col-sm-3">Tratamiento</dt>
+      <dd class="col-sm-9">{{ enfermedad.tratamiento }}</dd>
+
+      <dt class="col-sm-3">Cultivo</dt>
+      <dd class="col-sm-9">
+        <a href="{% url 'catalogo:cultivo_detail' enfermedad.cultivo.pk %}">
+          {{ enfermedad.cultivo.cultivo }}
+        </a>
+      </dd>
+    </dl>
+  </div>
+</div>
+
+<div class="mt-3">
+  <a class="btn btn-secondary" href="{% url 'catalogo:enfermedad_list' %}">Volver</a>
+</div>
+{% endblock %}

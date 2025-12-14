@@ -1,0 +1,87 @@
+{% extends "training/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="rounded-top px-3 py-2 d-flex align-items-center justify-content-between"
+     style="background-color:#63E6BE;">
+<a class="btn btn-outline-light btn-sm fw-semibold d-flex align-items-center gap-2 mb-2"
+   href="javascript:history.back()">
+    <i class="fa-solid fa-arrow-left"></i> Regresar
+</a>
+
+
+    <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-robot fa-lg text-dark"></i>
+        <h4 class="mb-0 text-dark">Entrenamientos</h4>
+    </div>
+
+    <a class="btn btn-light btn-sm fw-semibold d-flex align-items-center gap-2"
+       href="{% url 'entrenamiento:training_create' %}">
+        <i class="fa-solid fa-plus"></i> Nuevo Entrenamiento
+    </a>
+</div>
+
+<div class="border border-top-0 rounded-bottom p-3">
+
+    <!-- BUSCADOR -->
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-10">
+            <input type="text"
+                   name="q"
+                   value="{{ q }}"
+                   class="form-control"
+                   placeholder="Buscar por modelo o dataset…">
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-outline-secondary w-100" type="submit">Buscar</button>
+        </div>
+    </form>
+
+    <!-- TABLA -->
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Arquitectura</th>
+                    <th>Dataset</th>
+                    <th>Accuracy</th>   
+                    <th>Usuario</th>
+                    <th class="text-center">Detalles</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for t in entrenamientos|dictsortreversed:"accuracy" %}
+                <tr>
+
+                    <td>{{ t.id_Modelo }}</td>
+                    <td>{{ t.arquitectura }}</td>
+                    <td>{{ t.fk_id_Dataset }}</td>
+
+                    <td>{{ t.accuracy|floatformat:4 }}</td>
+
+                    <td>{{ t.fk_id_Usuario }}</td>
+
+                    <td class="text-center">
+                        <a class="btn btn-sm btn-outline-primary"
+                           href="{% url 'entrenamiento:resultados_entrenamiento' t.id_Modelo %}">
+                            <i class="fa-solid fa-eye"></i>
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted">No hay entrenamientos registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

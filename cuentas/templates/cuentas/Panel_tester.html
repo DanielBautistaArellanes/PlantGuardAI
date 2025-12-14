@@ -1,0 +1,37 @@
+{% extends "cuentas/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-4">Panel de tester</h2>
+
+  {% if request.session.tipo == 'tester' %}
+  <div class="row g-4">
+
+   <!-- Perfil del usuario logeado -->
+<div class="col-12 col-md-4 d-flex">
+  <a class="btn btn-outline-dark w-100 p-4 text-center rounded-4 h-100" href="{% url 'cuentas:editar_perfil' %}">
+    <i class="fa-solid fa-user fa-2xl mb-2" style="color: #63E6BE;"></i>
+    <div class="fw-bold fs-5 mb-1">Perfil</div>
+    <small class="text-muted">Editar información personal.</small>
+  </a>
+</div>
+   
+<!-- Detección Automática -->
+<div class="col-12 col-md-4 d-flex">
+  <a class="btn btn-outline-dark w-100 p-4 text-center rounded-4 h-100"
+       href="{% url 'deteccion:subir' %}">
+    <i class="fa-solid fa-magnifying-glass fa-2xl mb-2" style="color: #63E6BE;"></i>
+    <div class="fw-bold fs-5 mb-1">Detección</div>
+    <small class="text-muted">Sube una imagen o ZIP para analizar.</small>
+  </a>
+</div>
+
+
+
+  </div>
+  {% else %}
+    <div class="alert alert-warning">No tienes permisos para ver este panel.</div>
+  {% endif %}
+</div>
+{% endblock %}

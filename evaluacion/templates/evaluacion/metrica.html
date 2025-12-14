@@ -1,0 +1,41 @@
+{% extends "evaluacion/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<a class="btn btn-outline-light btn-sm fw-semibold d-flex align-items-center gap-2 mb-2"
+   href="{% url 'evaluacion:resultados' %}">
+    <i class="fa-solid fa-arrow-left"></i> Regresar
+</a>
+
+<div class="rounded-top px-3 py-2 d-flex align-items-center gap-2"
+     style="background-color:#63E6BE;">
+    <i class="fa-solid fa-chart-column fa-lg text-dark"></i>
+    <h4 class="mb-0 text-dark">Métricas Globales</h4>
+</div>
+
+<div class="border border-top-0 rounded-bottom p-4 bg-white">
+
+    <h5 class="fw-bold">Resumen Global</h5>
+
+    <table class="table table-bordered w-50">
+        <tr>
+            <th class="table-success">Correctas (TP)</th>
+            <td>{{ resumen.correctas }}</td>
+        </tr>
+        <tr>
+            <th class="table-danger">Incorrectas (FP + FN)</th>
+            <td>{{ resumen.incorrectas }}</td>
+        </tr>
+        <tr>
+            <th class="table-primary">F1-score</th>
+            <td>{{ resumen.f1 }}</td>
+        </tr>
+    </table>
+
+    <h5 class="fw-bold mt-4">Gráfica</h5>
+    <img src="{{ grafica_url }}" alt="Gráfica de métricas" class="img-fluid rounded shadow">
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,185 @@
+{% extends "cuentas/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+  body {
+    background: radial-gradient(1200px 600px at 10% -10%, #ffe7c2 0%, transparent 60%),
+                radial-gradient(1200px 600px at 110% 110%, #fff1d8 0%, transparent 60%),
+                #fff;
+  }
+  .auth-card {
+    border: 0;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+  }
+  .brand-accent {
+    color: #f5a000;
+  }
+  .btn-brand {
+    background-color: #28a745;
+    border: none;
+  }
+  .btn-brand:hover {
+    filter: brightness(.95);
+  }
+  .form-floating>.form-control:focus {
+    border-color: #f5a000;
+    box-shadow: 0 0 0 .2rem rgba(245,160,0,.15);
+  }
+  .input-group-text {
+    background: #fff;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row align-items-center g-4">
+
+    <div class="col-lg-6 text-center d-none d-lg-block">
+      <img src="{% static 'img/maiz.png' %}" class="img-fluid" style="max-height:420px" alt="Maíz">
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card auth-card">
+        <div class="card-body p-4 p-md-5">
+          
+          <div class="text-center mb-4">
+            <div class="d-inline-flex align-items-center gap-2">
+              <i class="fa-solid fa-seedling brand-accent fs-2"></i>
+              <h1 class="h4 m-0 fw-bold">Inicia sesión</h1>
+            </div>
+            <p class="text-muted mt-1 mb-0">Accede a tu panel según tu rol</p>
+          </div>
+
+          {# --- ALERTA ÚNICA (Roja Bootstrap) --- #}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-danger mb-3" role="alert">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          {# Errores no asociados a campos #}
+          {% if form and form.non_field_errors %}
+            <div class="alert alert-danger mb-3" role="alert">
+              {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+            </div>
+          {% endif %}
+
+          <form id="loginForm" method="post" action="{% url 'cuentas:login' %}" novalidate>
+            {% csrf_token %}
+
+            <div class="form-floating mb-3">
+              <input
+                type="text"
+                class="form-control {% if form and form.errors.username %}is-invalid{% endif %}"
+                id="username"
+                name="username"
+                placeholder="Usuario"
+                required
+                autocomplete="username"
+                value="{{ request.POST.username|default:'' }}"
+              >
+              <label for="username"><i class="fa-regular fa-user me-1"></i> Usuario</label>
+              <div class="invalid-feedback">
+                {% if form and form.errors.username %}{{ form.errors.username|striptags }}{% else %}
+                  Ingresa tu nombre de usuario.
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="input-group">
+                <div class="form-floating flex-grow-1">
+                  <input
+                    type="password"
+                    class="form-control {% if form and form.errors.password %}is-invalid{% endif %}"
+                    id="password"
+                    name="password"
+                    placeholder="Contraseña"
+                    required
+                    autocomplete="current-password"
+                  >
+                  <label for="password"><i class="fa-solid fa-lock me-1"></i> Contraseña</label>
+                  <div class="invalid-feedback">
+                    {% if form and form.errors.password %}{{ form.errors.password|striptags }}{% else %}
+                      Ingresa tu contraseña.
+                    {% endif %}
+                  </div>
+                </div>
+
+                <button class="btn btn-outline-secondary" type="button" id="togglePwd" aria-label="Mostrar u ocultar contraseña">
+                  <i class="fa-regular fa-eye" id="eyeIcon"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <a href="{% url 'cuentas:password_reset' %}" class="small text-decoration-none">
+                <i class="fa-regular fa-envelope me-1"></i> ¿Olvidaste tu contraseña?
+              </a>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button id="submitBtn" type="submit" class="btn btn-brand btn-lg">
+                <span class="btn-text">
+                  <i class="fa-solid fa-right-to-bracket me-2"></i> Entrar
+                </span>
+                <span class="btn-loading d-none spinner-border spinner-border-sm"></span>
+              </button>
+
+              <a href="{% url 'cuentas:register' %}" class="btn btn-outline-secondary btn-lg">
+                <i class="fa-regular fa-id-card me-2"></i> Crear cuenta
+              </a>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <div class="text-center mt-4 d-lg-none">
+        <img src="{% static 'img/maiz.png' %}" class="img-fluid" style="max-height:240px" alt="Maíz">
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Mostrar/Ocultar contraseña
+  (function() {
+    const pwd = document.getElementById('password');
+    const btn = document.getElementById('togglePwd');
+    const icon = document.getElementById('eyeIcon');
+    btn?.addEventListener('click', () => {
+      const isText = pwd.type === 'text';
+      pwd.type = isText ? 'password' : 'text';
+      icon.classList.toggle('fa-eye');
+      icon.classList.toggle('fa-eye-slash');
+      btn.setAttribute('aria-pressed', (!isText).toString());
+    });
+  })();
+
+  (function () {
+    const form = document.getElementById('loginForm');
+    const btn = document.getElementById('submitBtn');
+    if (!form || !btn) return;
+
+    form.addEventListener('submit', function (e) {
+      if (!form.checkValidity()) {
+        e.preventDefault();
+        e.stopPropagation();
+      } else {
+        btn.disabled = true;
+        btn.querySelector('.btn-text').classList.add('d-none');
+        btn.querySelector('.btn-loading').classList.remove('d-none');
+      }
+      form.classList.add('was-validated');
+    }, false);
+  })();
+</script>
+{% endblock %}

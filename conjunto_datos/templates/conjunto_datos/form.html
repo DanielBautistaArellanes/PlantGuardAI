@@ -1,0 +1,113 @@
+{% extends "conjunto_datos/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+  {# NOTIFICACIONES #}
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <!--  -->
+  <h3 class="fw-bold mb-3 d-flex align-items-center gap-2">
+    <i class="fa-solid fa-database"></i>
+    {{ modo|default:"crear"|title }} dataset
+  </h3>
+
+  <form method="post" enctype="multipart/form-data" novalidate class="card card-body shadow-sm">
+    {% csrf_token %}
+
+    <div class="row g-3">
+
+      <div class="col-md-6">
+        <label class="form-label">Nombre del Dataset</label>
+        {{ form.dataset }}
+        {% for e in form.dataset.errors %}
+          <div class="text-danger small">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- CULTIVO -->
+      <div class="col-md-6">
+        <label class="form-label">Cultivo asociado</label>
+        {{ form.cultivo }}
+        {% for e in form.cultivo.errors %}
+          <div class="text-danger small">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- ZIP -->
+      <div class="col-md-6">
+        <label class="form-label">Archivo ZIP</label>
+        {{ form.ruta }}
+        {% if form.instance and form.instance.ruta %}
+          <div class="form-text">Actual: {{ form.instance.ruta.name }}</div>
+        {% endif %}
+        {% for e in form.ruta.errors %}
+          <div class="text-danger small">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- NÚMERO CLASES -->
+      <div class="col-md-6">
+        <label class="form-label">Número de clases</label>
+        {{ form.numClases }}
+        {% for e in form.numClases.errors %}
+          <div class="text-danger small">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Imágenes totales</label>
+        {{ form.numImgTotal }}
+        {% for e in form.numImgTotal.errors %}
+          <div class="text-danger small">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Entrenamiento</label>
+        {{ form.numImgEntrenamiento }}
+        {% for e in form.numImgEntrenamiento.errors %}
+          <div class="text-danger small">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Validación</label>
+        {{ form.numImgValidacion }}
+        {% for e in form.numImgValidacion.errors %}
+          <div class="text-danger small">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Prueba</label>
+        {{ form.numImgPrueba }}
+        {% for e in form.numImgPrueba.errors %}
+          <div class="text-danger small">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+    </div>
+
+    <!-- BOTONES -->
+    <div class="d-flex gap-2 mt-3">
+      <button class="btn btn-success" type="submit">
+        <i class="fa-solid fa-floppy-disk"></i> Guardar
+      </button>
+      <a class="btn btn-secondary" href="{% url 'conjunto_datos:dataset_list' %}">Cancelar</a>
+    </div>
+
+  </form>
+
+</div>
+
+{% endblock %}
